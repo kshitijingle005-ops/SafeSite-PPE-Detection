@@ -2,7 +2,37 @@
 
 SafeSite is a student computer vision project that checks whether each person in a webcam feed appears to be wearing a helmet and a safety vest. The Windows prototype displays worker counts, flags missing equipment, sounds an alarm and logs observations to CSV.
 
-**Repository status** — The application source and trained weights are pending upload. This checkout cannot run the demo yet.
+**Required model** — The custom two-class `best.pt` checkpoint is currently missing from this repository. The webcam demo requires it. The core tests run without model files.
+
+## Run on Windows
+
+Use Python 3.13 and PowerShell. The alarm uses the Windows `winsound` module.
+
+```powershell
+git clone https://github.com/kshitijingle005-ops/SafeSite-PPE-Detection.git
+Set-Location SafeSite-PPE-Detection
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+1. Place the trained checkpoint at `runs/detect/runs/helmet_vest_v1/weights/best.pt` relative to the repository root. It must have the class names `Helmet` and `Safety Vest`.
+2. Place `yolov8n.pt` in the repository root or allow Ultralytics to download it on first use.
+3. Check `CAMERA_INDEX` in [app/config.py](app/config.py). The original laptop uses 1. Try 0 for a single built-in webcam.
+4. Run the following command. Press **q** in the video window to quit.
+
+```powershell
+.\.venv\Scripts\python.exe app\detect.py
+```
+
+The detectors use CUDA when available and fall back to CPU. For per-stage timings, run `app\benchmark.py` with the same interpreter. This benchmark runs both detectors every frame and excludes display time. The main application skips PPE inference when no people are detected.
+
+## Test without a webcam
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+These tests cover matching, missing equipment, overlapping workers and CSV cooldowns. The application writes observations to `logs/violations.csv`. Each row counts workers affected by one violation type. Frame totals can repeat across types.
 
 ## How it works
 
