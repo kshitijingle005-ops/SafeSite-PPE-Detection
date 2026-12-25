@@ -41,7 +41,7 @@ These tests cover matching, missing equipment, overlapping workers and CSV coold
 3. The compliance checker compares equipment positions with each person's head and torso regions.
 4. The dashboard displays the results. Repeated alerts of the same type are logged at five-second intervals. A single ongoing violation can produce multiple rows.
 
-## PPE model validation
+## Final checkpoint validation
 
 The team trained the detector for 50 epochs using helmet and vest labels from the [Construction PPE dataset on Roboflow](https://universe.roboflow.com/skcet-g4h72/construction-ppe-rdhzo). The validation split contained 769 images with 1,599 labeled objects.
 
@@ -52,6 +52,16 @@ The team trained the detector for 50 epochs using helmet and vest labels from th
 | Overall | 95.2% | 94.8% | 97.1% | 80.3% |
 
 These scores measure object detection. Per-worker compliance and alarm accuracy have not been independently evaluated. Images with empty labels were removed during preprocessing, so false alarms on scenes without PPE need further testing.
+
+## Training results
+
+Across [50 recorded epochs](results/results.csv), validation mAP@50–95 rose from 62.39% to 80.35%, peaking at epoch 50. The table above uses the separate validation run on the saved checkpoint.
+
+![Training and validation losses, precision, recall and mean average precision by epoch](results/results.webp)
+
+[Precision–recall curve](results/BoxPR_curve.webp) · [F1 vs. confidence](results/BoxF1_curve.webp) · [Normalized confusion matrix](results/confusion_matrix_normalized.webp)
+
+The combined F1 score peaked near 0.95 at a confidence threshold of 0.464. The webcam application uses 0.50. Test this setting with representative footage before drawing conclusions about missed equipment or false alarms.
 
 ## Limitations
 
