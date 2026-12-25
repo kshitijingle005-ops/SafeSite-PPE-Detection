@@ -1,0 +1,37 @@
+# Python and local settings
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.vscode/
+.idea/
+.env
+.env.*
+*.pem
+*.key
+
+# Local datasets and training output
+data/
+dataset/
+datasets/
+train/
+valid/
+test/
+runs/
+*.cache
+*.pt
+*.onnx
+*.engine
+*.zip
+
+# Private observations and camera recordings
+logs/
+violations.csv
+screenshots/
+captures/
+recordings/
+*.mp4
+*.avi
+*.mov
+*.mkv
