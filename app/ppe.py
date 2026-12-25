@@ -8,17 +8,14 @@ class PPEDetector:
 
     def __init__(self):
 
-        model_path = (
-            Path(__file__).resolve().parent.parent
-            / "runs"
-            / "detect"
-            / "runs"
-            / "helmet_vest_v1"
-            / "weights"
-            / "best.pt"
-        )
+        root = Path(__file__).resolve().parents[1]
+        model_path = root / "models" / "best.pt"
+        if not model_path.is_file():
+            legacy = root / "runs/detect/runs/helmet_vest_v1/weights/best.pt"
+            if legacy.is_file():
+                model_path = legacy
 
-        if not model_path.exists():
+        if not model_path.is_file():
             raise FileNotFoundError(
                 f"PPE model not found: {model_path}"
             )

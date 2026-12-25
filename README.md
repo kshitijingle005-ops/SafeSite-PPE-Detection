@@ -2,7 +2,7 @@
 
 SafeSite is a student computer vision project that checks whether each person in a webcam feed appears to be wearing a helmet and a safety vest. The Windows prototype displays worker counts, flags missing equipment, sounds an alarm and logs observations to CSV.
 
-**Required model** — The custom two-class `best.pt` checkpoint is currently missing from this repository. The webcam demo requires it. The core tests run without model files.
+The [trained PPE checkpoint](models/best.pt) is included. It detects `Helmet` and `Safety Vest`. The person detector uses a separate pretrained model.
 
 ## Run on Windows
 
@@ -15,7 +15,7 @@ py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-1. Place the trained checkpoint at `runs/detect/runs/helmet_vest_v1/weights/best.pt` relative to the repository root. It must have the class names `Helmet` and `Safety Vest`.
+1. Keep `models/best.pt` in place. If it is absent, the loader checks the original training location at `runs/detect/runs/helmet_vest_v1/weights/best.pt`.
 2. Place `yolov8n.pt` in the repository root or allow Ultralytics to download it on first use.
 3. Check `CAMERA_INDEX` in [app/config.py](app/config.py). The original laptop uses 1. Try 0 for a single built-in webcam.
 4. Run the following command. Press **q** in the video window to quit.

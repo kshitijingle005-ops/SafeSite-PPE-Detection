@@ -21,6 +21,7 @@ test/
 runs/
 *.cache
 *.pt
+!/models/best.pt
 *.onnx
 *.engine
 *.zip
